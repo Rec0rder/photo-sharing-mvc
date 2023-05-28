@@ -1,0 +1,59 @@
+﻿@model User
+@{
+    ViewData["Title"] = "Профиль пользователя";
+}
+
+<h1>Профиль пользователя</h1>
+
+<div class="container d-flex align-items-center border border-0 color-card">
+    <img src="@Model.Avatar" class="img-thumbnail rounded-circle me-5 color-card" alt="Avatar" style="width:150px; height:150px;" />
+    <div class="card mb-3 border border-0 color-card" style="max-width: 540px;">
+        <div class="row g-0">
+            <div class="col-md-8">
+                <div class="card-body">
+                    <h4 class="card-title">@Model.UserName</h4>
+
+                    @if (ViewBag.CheckNumber == 1)
+                    {
+                        <a class ="btn btn-primary m-2" href="#">Редактировать профиль</a>
+                    }
+                    else if (ViewBag.CheckNumber == 0)
+                    {
+                        <div id="subscribeBtn">
+                            <input class="hiddenInp" type="hidden" value="true" />
+                            <button class="btn btn-primary m-2 likeDislikeButton" type="submit" value="@Model.Id">Подписаться</button>
+                        </div>
+                    }
+                    else
+                    {
+                        <div id="unsubscribeBtn">
+                            <input class="hiddenInp" type="hidden" value="false" />
+                            <button class="btn btn-primary m-2 likeDislikeButton" type="submit" value="@Model.Id">Отписаться</button>
+                        </div>
+                    }
+
+                    <p class="card-text">Публикаций: @Model.CountPublication</p>
+                    <p class="card-text">Подписчиков: <span class="subscribeCount">@Model.CountSubscriber</span></p>
+                    <p class="card-text">Подписки: @Model.CountSubscription</p>
+                    <h6 class="card-title">@Model.Name</h6>
+                    <p class="card-text">@Model.Description</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row row-cols-1 row-cols-md-3 g-4 container">
+    @foreach (var item in ViewBag.PublicationsAll)
+    {
+        <div class="col">
+            <div class="card">
+                <a asp-action="OpenPublication" asp-controller="Publications" asp-route-publicateId="@item.Id"><img src="@item.Picture" class="card-img-top" alt="Pic"></a>
+            </div>
+        </div>
+    }
+</div>
+
+
+
+

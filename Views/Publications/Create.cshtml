@@ -1,0 +1,38 @@
+﻿@model Instagram.Models.Publication
+
+@{
+    ViewData["Title"] = "Добавить публикацию";
+}
+
+<h1 class="text-center">Добавить публикацию</h1>
+
+<hr/>
+<div class="row d-flex justify-content-center">
+    <div class="col-md-4">
+        <form asp-action="Create" asp-controller="Publications" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class ="form-group">
+                <label asp-for="Picture"></label><br/>
+                <input asp-for="Picture" type="file" name="file" class="form-control" />
+                <span asp-validation-for="Picture" class="text-danger" />
+            </div>
+            <div class="form-group">
+                <label asp-for="Description" class="control-label"></label>
+                <textarea asp-for="Description" class="form-control" style="height:200px; resize: none;"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input asp-for="CreateDate" type="hidden" class="form-control" value="@DateTime.Now" />
+            </div>
+            <div class="form-group mt-3 text-center">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,32 @@
+﻿@model Instagram.ViewModels.LoginViewModel
+
+@{
+    ViewBag.Title = "Вход";
+}
+
+<h2>Вход в приложение</h2>
+
+<form asp-action="Login" asp-controller="Account" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+    <div asp-validation-summary="ModelOnly" class="validation" />
+    <div>
+        <div>
+            <label asp-for="LoginOrEmail"></label><br />
+            <input type="text" asp-for="LoginOrEmail" />
+            <span asp-validation-for="LoginOrEmail" />
+        </div>
+        <div>
+            <label asp-for="Password"></label><br />
+            <input asp-for="Password" />
+            <span asp-validation-for="Password" />
+        </div>
+        <div>
+            <button class="btn btn-primary m-2" type="submit">Войти</button>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

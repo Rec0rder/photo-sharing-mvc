@@ -1,0 +1,33 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+    margin-bottom: 60px;
+    background-color: #EFF0F0;
+    
+}
+
+.main-btn {
+    padding-left: 100px;
+    padding-right: 100px;
+}
+
+.styletext {
+    font-family: 'Pacifico', cursive;
+}
+
+.color-card {
+    background-color: #EFF0F0;
+}

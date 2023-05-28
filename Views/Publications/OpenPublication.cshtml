@@ -1,0 +1,62 @@
+﻿@model Publication
+@{
+ViewBag.Title = "Публикация";
+}
+
+<h2 class="text-center mx-auto">@ViewBag.Title</h2>
+
+<div class="card mb-3">
+    <div class="d-flex align-items-center">
+        <img src="@Model.User.Avatar" class="img-fluid rounded-circle border-5 m-2" alt="Pic" style="width:50px; height:50px;">
+        <h5>@Model.User.UserName</h5>
+    </div>
+    <img src="@Model.Picture" class="img-fluid card-img-top" alt="Pic">
+    <div class="card-body">
+
+        <form asp-action="LikePublication" asp-controller="Publications" method="post">
+            @if (ViewBag.CheckLike == 0)
+            {
+                <input type="hidden" name="plusOrMinus" value="1" />
+                <button class="border-0 bg-transparent" type="submit" value="@Model.Id" name="likePublicateId"><i class="bi bi-heart fs-4"></i></button>
+            }
+            else if (ViewBag.CheckLike == 1)
+            {
+                <button disabled class="border-0 bg-transparent"><i class="bi bi-heart fs-4"></i></button>
+            }
+            else
+            {
+                <input type="hidden" name="plusOrMinus" value="0" />
+                <button class="border-0 bg-transparent" type="submit" value="@Model.Id" name="likePublicateId"><i class="bi bi-heartbreak-fill fs-4 text-danger"></i></button>
+            }
+        </form>
+
+        <p class="card-text">Oтметок "Нравится": @Model.CountLike</p>
+        <p class="card-text">Коментарии: @Model.CountReview</p>
+        <p class="card-text">Описание: @Model.Description</p>
+        <p class="card-text"><small class="text-muted">Дата публикации: @Model.CreateDate</small></p>
+        <hr />
+        <form asp-action="ReviewPublication" asp-controller="Publications" method="post">
+            <div class="input-group">
+                <input type="hidden" name="publicId" value="@Model.Id" />
+                <input required type="text" class="form-control" name="descriptionReview" placeholder="Введите сообщение" aria-describedby="btnGroupAddon">
+                <button class="input-group-text" id="btnGroupAddon" type="submit">Опубликовать</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<hr />
+
+<div>
+  @foreach(var comment in (List<Review>)ViewBag.Rev)
+    {
+    <h5>@comment.User.UserName</h5>
+    <p>@comment.ReviewDescription</p>
+    }
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

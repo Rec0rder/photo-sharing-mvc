@@ -1,0 +1,157 @@
+﻿using Instagram.Models;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.Linq;
+
+namespace Instagram.Controllers
+{
+    [Authorize]
+    public class PublicationsController : Controller
+    {
+        private readonly InstagramContext _context;
+        private readonly UserManager<User> _userManager;
+        public PublicationsController(InstagramContext context, UserManager<User> userManager)
+        {
+            _context = context;
+            _userManager = userManager;
+        }
+
+        [HttpGet]        
+        public IActionResult Index()
+        {
+            int userIdCheck = Convert.ToInt32(_userManager.GetUserId(User));
+
+            List<int?> subscriptionsUsers = _context.Subscriptions.Where(s => s.CheckUserId == userIdCheck).Select(p => p.SubscriptionUserId).ToList();
+
+            if (subscriptionsUsers.Count == 0)
+            {
+                ViewBag.NoSubscription = "У вас еще нет подписок";
+            }
+            List<Publication> publicationsUsers = _context.Publications.Where(x => subscriptionsUsers.Contains(x.UserId)).OrderByDescending(s => s.CreateDate).ToList();
+
+
+            return View(publicationsUsers);
+        }
+
+        [HttpGet]
+        public IActionResult Create()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Create(Publication publication, IFormFile file)
+        {
+            if (file != null)
+            {
+                Publication publicCheck = new Publication { Picture = Upload(file) };
+            }
+
+            if (ModelState.IsValid)
+            {
+                int idLoginUser = Convert.ToInt32(_userManager.GetUserId(User));
+                User userCountPublic = _context.Users.FirstOrDefault(u => u.Id == idLoginUser);
+                userCountPublic.CountPublication += 1;
+                _context.Users.Update(userCountPublic);
+
+                publication.CountLike = 0;
+                publication.CountReview = 0;
+                publication.Picture = Upload(file);
+                publication.UserId = idLoginUser;
+                _context.Publications.Add(publication);
+                await _context.SaveChangesAsync();
+                return RedirectToAction("PersonalOffice", "Users", new {area = ""});
+            }
+
+            return View(publication);
+        }
+
+        [HttpGet]
+        public IActionResult OpenPublication(int publicateId)
+        {
+            int idLoginUser = Convert.ToInt32(_userManager.GetUserId(User));
+
+            var checkLike = _context.Likes.FirstOrDefault(s => s.PublicationId == publicateId && s.UserId == idLoginUser);
+            var publication = _context.Publications.Include(u => u.User).FirstOrDefault(x => x.Id == publicateId);
+
+            if (checkLike == null && idLoginUser != publication.UserId)
+            {
+                ViewBag.CheckLike = 0;
+            }
+            else if (idLoginUser == publication.UserId)
+            {
+                ViewBag.CheckLike = 1;
+            }
+
+            List<Review> reviews = _context.Reviews.Include(u => u.User).Where(r => r.PublicationId == publicateId).OrderBy(s => s.Id).ToList();
+            ViewBag.Rev = reviews;
+            return View(publication);
+        }
+
+        [HttpPost]
+        public IActionResult ReviewPublication(string descriptionReview, int publicId)
+        {
+            if(descriptionReview == null)
+            {
+                return RedirectToAction("OpenPublication", new { publicateId = publicId });
+            }
+
+            Review review = new Review
+            {
+                ReviewDescription = descriptionReview,
+                PublicationId = publicId,
+                UserId = Convert.ToInt32(_userManager.GetUserId(User))
+            };
+
+            var publication = _context.Publications.FirstOrDefault(x => x.Id == publicId);
+            publication.CountReview += 1;
+            _context.Publications.Update(publication);
+
+            _context.Reviews.Add(review);
+            _context.SaveChanges();
+
+            return RedirectToAction("OpenPublication", new { publicateId = publicId });
+        }
+
+        [HttpPost]
+        public IActionResult LikePublication(int likePublicateId, int plusOrMinus)
+        {
+            int idLoginUser = Convert.ToInt32(_userManager.GetUserId(User));
+
+            Publication publicationsLike = _context.Publications.FirstOrDefault(u => u.Id == likePublicateId);
+
+            if(plusOrMinus == 1)
+            {
+                Like likes = new Like { PublicationId = likePublicateId, UserId = idLoginUser };
+                publicationsLike.CountLike += 1;
+                _context.Likes.Add(likes);
+            }
+            else
+            {
+                var checkLike = _context.Likes.FirstOrDefault(s => s.PublicationId == likePublicateId && s.UserId == idLoginUser);
+                publicationsLike.CountLike -= 1;
+                _context.Likes.Remove(checkLike);
+            }
+            _context.Publications.Update(publicationsLike);
+            _context.SaveChanges();
+
+            return RedirectToAction("OpenPublication", new { publicateId = likePublicateId });
+        }
+
+        public string Upload(IFormFile file)
+        {
+            string nameFail = DateTime.Now.ToString("yyyy.MM.dd-HH-mm-ss") + file.FileName;
+            var uploadPath = $"{Directory.GetCurrentDirectory()}/wwwroot/PublicFoto/{nameFail}";
+
+            using (var fileStream = new FileStream(uploadPath, FileMode.Create))
+            {
+                file.CopyTo(fileStream);
+            }
+            string filePath = $"/PublicFoto/{nameFail}";
+            return filePath;
+        }
+    }
+}

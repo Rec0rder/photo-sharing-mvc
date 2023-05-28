@@ -1,0 +1,66 @@
+﻿@model Instagram.ViewModels.RegisterViewModel
+
+@{
+    ViewBag.Title = "Регистрация";
+}
+
+<h2>Регистрация</h2>
+
+<form asp-action="Register" asp-controller="Account" method="post" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="text-danger" />
+    <div>
+        <div>
+            <p>Поля отмеченные * обязательны к заполнению!</p>
+        </div>
+        <div>
+            <label asp-for="UserName"></label><br />
+            <input type="text" asp-for="UserName" />
+            <span asp-validation-for="UserName" class="text-danger"></span>
+        </div>
+        <div>
+            <label asp-for="Email"></label><br />
+            <input type="text" asp-for="Email" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div>
+            <label asp-for="Avatar"></label><br />
+            <input asp-for="Avatar" type="file" name="file" />
+            <span asp-validation-for="Avatar" class="text-danger"></span>
+        </div>
+        <div>
+            <label asp-for="Name"></label><br />
+            <input type="text" asp-for="Name" />
+        </div>
+        <div>
+            <label asp-for="Description"></label><br />
+            <input type="text" asp-for="Description" />
+        </div>
+        <div>
+            <label asp-for="PhoneNumber"></label><br />
+            <input type="text" asp-for="PhoneNumber" />
+        </div>
+        <div>
+            <label asp-for="Gender"></label><br />
+            @Html.DropDownList("user", new SelectList(new string[] {"Муж", "Жен", "Средний"}), "Все")
+        </div>
+        <div>
+            <label asp-for="Password"></label><br />
+            <input asp-for="Password" />
+            <span asp-validation-for="Password" />
+        </div>
+        <div>
+            <label asp-for="ConfirmPassword"></label><br />
+            <input asp-for="ConfirmPassword" />
+            <span asp-validation-for="ConfirmPassword" />
+        </div>
+        <div>
+            <button class="btn btn-primary m-2" type="submit">Регистрация</button>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
