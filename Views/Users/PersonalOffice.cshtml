@@ -46,9 +46,10 @@
 <div class="row row-cols-1 row-cols-md-3 g-4 container">
     @foreach (var item in ViewBag.PublicationsAll)
     {
-        <div class="col">
+        <div id ="currentCard-@item.Id" class="col">
             <div class="card">
                 <a asp-action="OpenPublication" asp-controller="Publications" asp-route-publicateId="@item.Id"><img src="@item.Picture" class="card-img-top" alt="Pic"></a>
+                <button type="submit" class="btn btn-outline-primary deletPublication" value = "@item.Id">Удалить</button>
             </div>
         </div>
     }
@@ -79,6 +80,19 @@
                             $('.subscribeOrUnsubscribeBtn').text('Подписаться');
                             $('.subscribeCount').text(numberSub - 1);
                         }
+                    }
+                });
+            });
+
+            $('.deletPublication').click(function () {
+                let deletBtn = $(this).val();
+
+                $.ajax({
+                    url: '@Url.Action("Delet", "Publications")',
+                    type: 'POST',
+                    data: { 'publicationId': deletBtn },
+                    success: function () {
+                        $('#currentCard-' + deletBtn).remove();
                     }
                 });
             });

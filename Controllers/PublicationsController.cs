@@ -149,5 +149,22 @@ namespace Instagram.Controllers
             string filePath = $"/PublicFoto/{nameFail}";
             return filePath;
         }
+
+        [HttpPost]
+        public IActionResult Delet(int publicationId)
+        {
+            if (publicationId != null)
+            {
+                var publication = _context.Publications.FirstOrDefault(p => p.Id == publicationId);
+
+                if (publication != null)
+                {
+                    _context.Publications.Remove(publication);
+                    _context.SaveChanges();
+                    return RedirectToAction("PersonalOffice", "Users", new { area = "" });
+                }
+            }
+            return NotFound();
+        }
     }
 }
