@@ -13,24 +13,18 @@ ViewBag.Title = "Публикация";
     <img src="@Model.Picture" class="img-fluid card-img-top" alt="Pic">
     <div class="card-body">
 
-        <form asp-action="LikePublication" asp-controller="Publications" method="post">
-            @if (ViewBag.CheckLike == 0)
+            @if (ViewBag.CheckLike == true)
             {
-                <input type="hidden" name="plusOrMinus" value="1" />
-                <button class="border-0 bg-transparent" type="submit" value="@Model.Id" name="likePublicateId"><i class="bi bi-heart fs-4"></i></button>
-            }
-            else if (ViewBag.CheckLike == 1)
-            {
-                <button disabled class="border-0 bg-transparent"><i class="bi bi-heart fs-4"></i></button>
+                <input class="hiddenInp" type="hidden" value="true" />
+                <button class="border-0 bg-transparent likeOrDislikeButton" type="submit" value="@Model.Id"><i class="bi bi-heart fs-4 likeOrDislikeIconId"></i></button>
             }
             else
             {
-                <input type="hidden" name="plusOrMinus" value="0" />
-                <button class="border-0 bg-transparent" type="submit" value="@Model.Id" name="likePublicateId"><i class="bi bi-heartbreak-fill fs-4 text-danger"></i></button>
+                <input class="hiddenInp" type="hidden" value="false" />
+            <button class="border-0 bg-transparent likeOrDislikeButton" type="submit" value="@Model.Id"><i class="bi bi-heartbreak-fill fs-4 text-danger likeOrDislikeIconId"></i></button>
             }
-        </form>
 
-        <p class="card-text">Oтметок "Нравится": @Model.CountLike</p>
+        <p class="card-text">Oтметок "Нравится": <span class="likeCount">@Model.CountLike</span></p>
         <p class="card-text">Коментарии: @Model.CountReview</p>
         <p class="card-text">Описание: @Model.Description</p>
         <p class="card-text"><small class="text-muted">Дата публикации: @Model.CreateDate</small></p>
@@ -59,4 +53,34 @@ ViewBag.Title = "Публикация";
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
+
+    <script>
+        $(document).ready(function () {
+            $('.likeOrDislikeButton').click(function () {
+                let resClickBtn = $('.likeOrDislikeButton').val();
+                let resHiddenInput = $('.hiddenInp').val();
+                let numberLike = parseInt($('.likeCount').text());
+
+                $.ajax({
+                    url: '@Url.Action("LikePublication", "Publications")',
+                    type: 'POST',
+                    data: { 'likePublicateId': resClickBtn, 'likeOrDislike': resHiddenInput },
+                    success: function () {
+                        if (resHiddenInput === 'true') {
+                            $('.hiddenInp').val('false');
+                            $('.likeOrDislikeIconId').toggleClass('bi-heart bi-heartbreak-fill').addClass('text-danger');
+                            $('.likeCount').text(numberLike + 1);
+                        }
+                        else {
+                            $('.hiddenInp').val('true');
+                            $('.likeOrDislikeIconId').toggleClass('bi-heartbreak-fill bi-heart').removeClass('text-danger');
+                            $('.likeCount').text(numberLike - 1);
+                        }
+                    }
+                });
+            });
+        });
+
+
+    </script>
 }

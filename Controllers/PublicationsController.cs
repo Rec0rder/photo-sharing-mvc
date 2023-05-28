@@ -77,13 +77,9 @@ namespace Instagram.Controllers
             var checkLike = _context.Likes.FirstOrDefault(s => s.PublicationId == publicateId && s.UserId == idLoginUser);
             var publication = _context.Publications.Include(u => u.User).FirstOrDefault(x => x.Id == publicateId);
 
-            if (checkLike == null && idLoginUser != publication.UserId)
+            if (checkLike == null)
             {
-                ViewBag.CheckLike = 0;
-            }
-            else if (idLoginUser == publication.UserId)
-            {
-                ViewBag.CheckLike = 1;
+                ViewBag.CheckLike = true;
             }
 
             List<Review> reviews = _context.Reviews.Include(u => u.User).Where(r => r.PublicationId == publicateId).OrderBy(s => s.Id).ToList();
@@ -117,13 +113,13 @@ namespace Instagram.Controllers
         }
 
         [HttpPost]
-        public IActionResult LikePublication(int likePublicateId, int plusOrMinus)
+        public IActionResult LikePublication(int likePublicateId, bool likeOrDislike)
         {
             int idLoginUser = Convert.ToInt32(_userManager.GetUserId(User));
 
             Publication publicationsLike = _context.Publications.FirstOrDefault(u => u.Id == likePublicateId);
 
-            if(plusOrMinus == 1)
+            if(likeOrDislike == true)
             {
                 Like likes = new Like { PublicationId = likePublicateId, UserId = idLoginUser };
                 publicationsLike.CountLike += 1;

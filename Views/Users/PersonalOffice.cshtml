@@ -19,16 +19,16 @@
                     }
                     else if (ViewBag.CheckNumber == 0)
                     {
-                        <div id="subscribeBtn">
+                        <div>
                             <input class="hiddenInp" type="hidden" value="true" />
-                            <button class="btn btn-primary m-2 likeDislikeButton" type="submit" value="@Model.Id">Подписаться</button>
+                            <button class="btn btn-primary m-2 subscribeOrUnsubscribeBtn" type="submit" value="@Model.Id">Подписаться</button>
                         </div>
                     }
                     else
                     {
-                        <div id="unsubscribeBtn">
+                        <div>
                             <input class="hiddenInp" type="hidden" value="false" />
-                            <button class="btn btn-primary m-2 likeDislikeButton" type="submit" value="@Model.Id">Отписаться</button>
+                            <button class="btn btn-primary m-2 subscribeOrUnsubscribeBtn" type="submit" value="@Model.Id">Отписаться</button>
                         </div>
                     }
 
@@ -58,8 +58,8 @@
 {
     <script>
         $(document).ready(function(){
-            $('.likeDislikeButton').click(function(){
-                let resClickBtn = $('.likeDislikeButton').val();
+            $('.subscribeOrUnsubscribeBtn').click(function () {
+                let resClickBtn = $('.subscribeOrUnsubscribeBtn').val();
                 let resHiddenInput = $('.hiddenInp').val();
                 let numberSub = parseInt($('.subscribeCount').text());
 
@@ -69,22 +69,20 @@
                     data: { 'subId': resClickBtn, 'subscribeOrUnsubscribe': resHiddenInput },
                     success: function()
                     {
-                        if (resHiddenInput == 'true') {
+                        if (resHiddenInput === 'true') {
                             $('.hiddenInp').val('false');
-                            $('.likeDislikeButton').text('Отписаться');
+                            $('.subscribeOrUnsubscribeBtn').text('Отписаться');
                             $('.subscribeCount').text(numberSub + 1);
                         }
                         else {
                             $('.hiddenInp').val('true');
-                            $('.likeDislikeButton').text('Подписаться');
+                            $('.subscribeOrUnsubscribeBtn').text('Подписаться');
                             $('.subscribeCount').text(numberSub - 1);
                         }
                     }
                 });
             });
         });
-
-        
     </script>
 }
 
