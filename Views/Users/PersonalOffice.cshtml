@@ -54,6 +54,38 @@
     }
 </div>
 
+@section Scripts 
+{
+    <script>
+        $(document).ready(function(){
+            $('.likeDislikeButton').click(function(){
+                let resClickBtn = $('.likeDislikeButton').val();
+                let resHiddenInput = $('.hiddenInp').val();
+                let numberSub = parseInt($('.subscribeCount').text());
 
+                $.ajax({
+                    url: '@Url.Action("SubscribUser", "Users")',
+                    type: 'POST',
+                    data: { 'subId': resClickBtn, 'subscribeOrUnsubscribe': resHiddenInput },
+                    success: function()
+                    {
+                        if (resHiddenInput == 'true') {
+                            $('.hiddenInp').val('false');
+                            $('.likeDislikeButton').text('Отписаться');
+                            $('.subscribeCount').text(numberSub + 1);
+                        }
+                        else {
+                            $('.hiddenInp').val('true');
+                            $('.likeDislikeButton').text('Подписаться');
+                            $('.subscribeCount').text(numberSub - 1);
+                        }
+                    }
+                });
+            });
+        });
+
+        
+    </script>
+}
 
 
