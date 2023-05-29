@@ -24,31 +24,19 @@ namespace Instagram.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Search(string login, string email, string name, string description)
+        public async Task<IActionResult> Search(string searchText)
         {
             List<User> users = new();
 
-            if (login != null)
+            if (searchText != null)
             {
-                users.AddRange(_context.Users.Where(l => EF.Functions.Like(l.UserName.ToLower(), $"%{login.ToLower()}%")));
+                users.AddRange(_context.Users.Where(l => EF.Functions.Like(l.UserName.ToLower(), $"%{searchText.ToLower()}%")));
+                users.AddRange(_context.Users.Where(n => EF.Functions.Like(n.Name.ToLower(), $"%{searchText.ToLower()}%")));
+                users.AddRange(_context.Users.Where(n => EF.Functions.Like(n.Description.ToLower(), $"%{searchText.ToLower()}%")));
+                users.AddRange(_context.Users.Where(e => e.Email.ToLower() == searchText.ToLower()));
             }
 
-            if (email != null)
-            {
-                users.AddRange(_context.Users.Where(e => e.Email.ToLower() == email.ToLower()));
-            }
-
-            if (name != null)
-            {
-                users.AddRange(_context.Users.Where(n => EF.Functions.Like(n.Name.ToLower(), $"%{name.ToLower()}%")));
-            }
-
-            if (description != null)
-            {
-                users.AddRange(_context.Users.Where(n => EF.Functions.Like(n.Description.ToLower(), $"%{description.ToLower()}%")));
-            }
-
-            return View(users.Distinct());
+                return View(users.Distinct());
         }
 
         [HttpGet]

@@ -49,7 +49,10 @@
         <div id ="currentCard-@item.Id" class="col">
             <div class="card">
                 <a asp-action="OpenPublication" asp-controller="Publications" asp-route-publicateId="@item.Id"><img src="@item.Picture" class="card-img-top" alt="Pic"></a>
-                <button type="submit" class="btn btn-outline-primary deletPublication" value = "@item.Id">Удалить</button>
+                @if (ViewBag.CheckNumber == 1)
+                {
+                    <button type="submit" class="btn btn-outline-primary deletPublication" value="@item.Id">Удалить</button>
+                }
             </div>
         </div>
     }
