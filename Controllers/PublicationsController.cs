@@ -74,8 +74,14 @@ namespace Instagram.Controllers
         {
             int idLoginUser = Convert.ToInt32(_userManager.GetUserId(User));
 
+            
             var checkLike = _context.Likes.FirstOrDefault(s => s.PublicationId == publicateId && s.UserId == idLoginUser);
             var publication = _context.Publications.Include(u => u.User).FirstOrDefault(x => x.Id == publicateId);
+
+            if (publication.UserId == idLoginUser)
+            {
+                ViewBag.UserId = true;
+            }
 
             if (checkLike == null)
             {
@@ -159,9 +165,32 @@ namespace Instagram.Controllers
 
                 if (publication != null)
                 {
+                    int idLoginUser = Convert.ToInt32(_userManager.GetUserId(User));
+                    User userCountPublic = _context.Users.FirstOrDefault(u => u.Id == idLoginUser);
+                    userCountPublic.CountPublication -= 1;
+                    _context.Users.Update(userCountPublic);
+
                     _context.Publications.Remove(publication);
                     _context.SaveChanges();
                     return RedirectToAction("PersonalOffice", "Users", new { area = "" });
+                }
+            }
+            return NotFound();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Edit(int editId, string cangeText)
+        {
+            if (editId != null)
+            {
+                var publication = _context.Publications.FirstOrDefault(p => p.Id == editId);
+
+                if (publication != null)
+                {
+                    publication.Description = cangeText;
+                    _context.Publications.Update(publication);
+                    await _context.SaveChangesAsync();
+                    return RedirectToAction("OpenPublication", new { publicateId = editId });
                 }
             }
             return NotFound();
