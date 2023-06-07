@@ -1,6 +1,7 @@
 using Instagram.Models;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.EntityFrameworkCore;
 
 namespace Instagram
@@ -26,7 +27,9 @@ namespace Instagram
             {
                 options.LoginPath = new PathString("/Account/Login");
             });
-
+            builder.Services.AddResponseCompression(options => options.EnableForHttps = true);
+            builder.Services.Configure<BrotliCompressionProviderOptions>(options => options.Level = System.IO.Compression.CompressionLevel.Optimal);
+            builder.Services.Configure<GzipCompressionProviderOptions>(options => options.Level = System.IO.Compression.CompressionLevel.Optimal);
             builder.Services.AddControllersWithViews();
 
             var app = builder.Build();
@@ -56,7 +59,7 @@ namespace Instagram
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Publications}/{action=Index}/{id?}");
-
+            app.UseResponseCompression();
             app.Run();
         }
     }

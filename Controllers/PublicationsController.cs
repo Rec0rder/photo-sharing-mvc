@@ -19,6 +19,7 @@ namespace Instagram.Controllers
             _userManager = userManager;
         }
 
+        [ResponseCache(Location = ResponseCacheLocation.Any, Duration = 300)]
         [HttpGet]        
         public IActionResult Index()
         {
@@ -35,7 +36,7 @@ namespace Instagram.Controllers
 
             return View(publicationsUsers);
         }
-
+        [ResponseCache(Location = ResponseCacheLocation.Any, Duration = 300)]
         [HttpGet]
         public IActionResult Create()
         {
@@ -69,6 +70,7 @@ namespace Instagram.Controllers
             return View(publication);
         }
 
+        [ResponseCache(Location = ResponseCacheLocation.Any, Duration = 300)]
         [HttpGet]
         public IActionResult OpenPublication(int publicateId)
         {
