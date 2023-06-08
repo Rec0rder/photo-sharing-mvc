@@ -1,4 +1,5 @@
 ﻿using Instagram.Models;
+using Instagram.Sevices;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -13,13 +14,15 @@ namespace Instagram.Controllers
     {
         private readonly InstagramContext _context;
         private readonly UserManager<User> _userManager;
-        public PublicationsController(InstagramContext context, UserManager<User> userManager)
+        private readonly PublicationService _publicationService;
+
+        public PublicationsController(InstagramContext context, UserManager<User> userManager, PublicationService publicationService)
         {
             _context = context;
             _userManager = userManager;
+            _publicationService = publicationService;
         }
 
-        [ResponseCache(Location = ResponseCacheLocation.Any, Duration = 300)]
         [HttpGet]        
         public IActionResult Index()
         {
@@ -31,12 +34,11 @@ namespace Instagram.Controllers
             {
                 ViewBag.NoSubscription = "У вас еще нет подписок";
             }
-            List<Publication> publicationsUsers = _context.Publications.Where(x => subscriptionsUsers.Contains(x.UserId)).OrderByDescending(s => s.CreateDate).ToList();
+            List<Publication> publications = _publicationService.GetPublication(userIdCheck);
 
-
-            return View(publicationsUsers);
+            return View(publications);
         }
-        [ResponseCache(Location = ResponseCacheLocation.Any, Duration = 300)]
+
         [HttpGet]
         public IActionResult Create()
         {
@@ -70,7 +72,6 @@ namespace Instagram.Controllers
             return View(publication);
         }
 
-        [ResponseCache(Location = ResponseCacheLocation.Any, Duration = 300)]
         [HttpGet]
         public IActionResult OpenPublication(int publicateId)
         {

@@ -1,7 +1,10 @@
 using Instagram.Models;
+using Instagram.Sevices;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.ResponseCompression;
+using Microsoft.CodeAnalysis;
 using Microsoft.EntityFrameworkCore;
 
 namespace Instagram
@@ -30,6 +33,8 @@ namespace Instagram
             builder.Services.AddResponseCompression(options => options.EnableForHttps = true);
             builder.Services.Configure<BrotliCompressionProviderOptions>(options => options.Level = System.IO.Compression.CompressionLevel.Optimal);
             builder.Services.Configure<GzipCompressionProviderOptions>(options => options.Level = System.IO.Compression.CompressionLevel.Optimal);
+            builder.Services.AddTransient<PublicationService>();
+            builder.Services.AddMemoryCache();
             builder.Services.AddControllersWithViews();
 
             var app = builder.Build();
