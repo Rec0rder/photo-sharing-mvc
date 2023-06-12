@@ -6,41 +6,41 @@ namespace Instagram.ViewModels
 {
     public class RegisterViewModel
     {
-        [Required]
-        [Display(Name = "Логин*")]
-        [Remote(action: "CheckLogin", controller: "Validation", ErrorMessage = "Такой логин существует")]
+        [Required(ErrorMessage = "FieldNecessarily")]
+        [Display(Name = "LoginDisplay")]
+        [Remote(action: "CheckLogin", controller: "Validation", ErrorMessage = "LoginExistRemote")]
         public string UserName { get; set; }
 
-        [Required]
-        [Display(Name = "Email*")]
+        [Required(ErrorMessage = "FieldNecessarily")]
+        [Display(Name = "Email *")]
         [EmailAddress]
-        [Remote(action: "CheckEmail", controller: "Validation", ErrorMessage = "Такая почта уже зарегистрирована")]
+        [Remote(action: "CheckEmail", controller: "Validation", ErrorMessage = "EmailExistRemote")]
         public string? Email { get; set; }
 
-        [Display(Name = "Аватар*")]
+        [Display(Name = "AvatarDisplay")]
         public string? Avatar { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "FieldNecessarily")]
         [DataType(DataType.Password)]
-        [Display(Name = "Придумайте пароль*")]
+        [Display(Name = "CreatePswDisplay")]
         public string? Password { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "FieldNecessarily")]
         [DataType(DataType.Password)]
-        [Display(Name = "Повторите пароль*")]
-        [Compare("Password", ErrorMessage = "Пароль не совпадает!")]
+        [Display(Name = "RepeatPswDisplay")]
+        [Compare("Password", ErrorMessage = "PswnotMatchCompare")]
         public string? ConfirmPassword { get; set; }
 
-        [Display(Name = "Имя")]
+        [Display(Name = "NameDisplay")]
         public string? Name { get; set; }
 
-        [Display(Name = "Информация о Вас")]
+        [Display(Name = "InfoAboutYouDisplay")]
         public string? Description { get; set; }
 
-        [Display(Name = "Номер телефона")]
+        [Display(Name = "PhoneNumberDisplay")]
         public string? PhoneNumber { get; set; }
 
-        [Display(Name = "Пол")]
+        [Display(Name = "GenderDisplay")]
         public string? Gender { get; set; }
     }
 }

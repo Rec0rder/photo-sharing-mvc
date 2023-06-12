@@ -39,7 +39,7 @@ namespace Instagram
             builder.Services.Configure<GzipCompressionProviderOptions>(options => options.Level = System.IO.Compression.CompressionLevel.Optimal);
             builder.Services.AddTransient<PublicationService>();
             builder.Services.AddMemoryCache();
-            builder.Services.AddControllersWithViews().AddViewLocalization();
+            builder.Services.AddControllersWithViews().AddViewLocalization().AddDataAnnotationsLocalization();
 
             var app = builder.Build();
             var scopeFactory = app.Services.GetRequiredService<IServiceScopeFactory>();

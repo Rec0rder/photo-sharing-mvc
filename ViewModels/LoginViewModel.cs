@@ -5,11 +5,11 @@ namespace Instagram.ViewModels
 {
     public class LoginViewModel
     {
-        [Required]
-        [Display(Name = "Введите логин или Email")]
+        [Required(ErrorMessage = "FieldNecessarily")]
+        [Display(Name = "EnterLoginOrEmail")]
         public string LoginOrEmail { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "FieldNecessarily")]
         [DataType(DataType.Password)]
         [Display(Name = "Password")]
         public string Password { get; set; }

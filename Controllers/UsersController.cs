@@ -39,8 +39,6 @@ namespace Instagram.Controllers
                 users.AddRange(_context.Users.Where(e => EF.Functions.Like(e.Email.ToLower(), $"%{searchText.ToLower()}%")));
             }
 
-            ViewData["TitleSearch"] = _localization["TitleSearch"];
-            
             return View(users.Distinct());
         }
 
@@ -69,14 +67,6 @@ namespace Instagram.Controllers
 
             List<Publication> publications = _context.Publications.Where(z => z.UserId == user.Id).ToList();
             ViewBag.PublicationsAll = publications;
-            ViewData["TitlePersonalOffice"] = _localization["TitlePersonalOffice"]; 
-            ViewData["EditPersonalOffice"] = _localization["EditPersonalOffice"];
-            ViewData["BtnSubscribePersonalOffice"] = _localization["BtnSubscribePersonalOffice"];
-            ViewData["BtnUnsubscribePersonalOffice"] = _localization["BtnUnsubscribePersonalOffice"];
-            ViewData["CountPublicationPersonalOffice"] = _localization["CountPublicationPersonalOffice"];
-            ViewData["CountSubscribersPersonalOffice"] = _localization["CountSubscribersPersonalOffice"];
-            ViewData["CountSubscribPersonalOffice"] = _localization["CountSubscribPersonalOffice"];
-            ViewData["BtnDeletPersonalOffice"] = _localization["BtnDeletPersonalOffice"];
 
             return View(user);
         }

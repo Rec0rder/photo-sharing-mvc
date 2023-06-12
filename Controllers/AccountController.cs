@@ -2,6 +2,7 @@
 using Instagram.ViewModels;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 using static System.Net.Mime.MediaTypeNames;
@@ -26,14 +27,6 @@ namespace Instagram.Controllers
         [HttpGet]
         public IActionResult Register()
         {
-            ViewData["TitleRegister"] = _localization["TitleRegister"];
-            ViewData["InfoRegister"] = _localization["InfoRegister"];
-            ViewData["BtnRegisterInRegister"] = _localization["BtnRegisterInRegister"];
-            ViewData["MaleRegister"] = _localization["MaleRegister"];
-            ViewData["FemaleRegister"] = _localization["FemaleRegister"];
-            ViewData["AverageRegister"] = _localization["AverageRegister"];
-            ViewData["AllRegister"] = _localization["AllRegister"];
-
             return View();
         }
 
@@ -77,9 +70,6 @@ namespace Instagram.Controllers
         [HttpGet]
         public IActionResult Login(string returnUrl = null)
         {
-            ViewData["EnterLogin"] = _localization["EnterLogin"];
-            ViewData["EntranceLogin"] = _localization["EntranceLogin"];
-
             return View(new LoginViewModel { ReturnUrl = returnUrl});
         }
 
@@ -96,7 +86,7 @@ namespace Instagram.Controllers
 
                 if(resultLoginOrEmail == null)
                 {
-                    ModelState.AddModelError("", "Логин или почта не существуют!");
+                    ModelState.AddModelError("", _localization.GetString("ErrorLoginOrEmail"));
                     return View(model);
                 }
 
@@ -110,7 +100,7 @@ namespace Instagram.Controllers
 
                     return RedirectToAction("Index", "Publications");
                 }
-                ModelState.AddModelError("", "Неправильный логин и (или) пароль");
+                ModelState.AddModelError("", _localization.GetString("WrongLoginOrEmail"));
             }
             return View(model);
         }

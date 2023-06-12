@@ -39,18 +39,12 @@ namespace Instagram.Controllers
             }
             List<Publication> publications = _publicationService.GetPublication(userIdCheck);
 
-            ViewData["HeaderIndex"] = _localization["HeaderIndex"];
-            ViewData["NoSubscriptionIndex"] = _localization["NoSubscriptionIndex"];
-            ViewData["TitleIndex"] = _localization["TitleIndex"];
-
             return View(publications);
         }
 
         [HttpGet]
         public IActionResult Create()
         {
-            ViewData["HeaderCreate"] = _localization["HeaderCreate"];
-
             return View();
         }
 
@@ -102,15 +96,6 @@ namespace Instagram.Controllers
 
             List<Review> reviews = _context.Reviews.Include(u => u.User).Where(r => r.PublicationId == publicateId).OrderBy(s => s.Id).ToList();
             ViewBag.Rev = reviews;
-
-            ViewData["TitlePublication"] = _localization["TitlePublication"];
-            ViewData["BtnEditPublication"] = _localization["BtnEditPublication"];
-            ViewData["LikePublication"] = _localization["LikePublication"];
-            ViewData["CommentPublication"] = _localization["CommentPublication"];
-            ViewData["DescriptionPublication"] = _localization["DescriptionPublication"];
-            ViewData["DatePublication"] = _localization["DatePublication"];
-            ViewData["MassegPublication"] = _localization["MassegPublication"];
-            ViewData["SendPublication"] = _localization["SendPublication"];
 
             return View(publication);
         }

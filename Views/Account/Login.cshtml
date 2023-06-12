@@ -7,7 +7,7 @@
 <h2>@Localizer["EntranceLogin"]</h2>
 
 <form asp-action="Login" asp-controller="Account" asp-route-returnUrl="@Model.ReturnUrl" method="post">
-    <div asp-validation-summary="ModelOnly" class="validation" />
+    <div asp-validation-summary="ModelOnly" class="validation"></div>
     <div>
         <div>
             <label asp-for="LoginOrEmail"></label><br />
