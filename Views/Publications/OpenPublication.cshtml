@@ -1,9 +1,9 @@
 ﻿@model Publication
 @{
-ViewBag.Title = "Публикация";
+    ViewBag.Title = @Localizer["TitlePublication"];
 }
 
-<h2 class="text-center mx-auto">@ViewBag.Title</h2>
+<h2 class="text-center mx-auto">@Localizer["TitlePublication"]</h2>
 
 <div class="card mb-3">
     <div class="d-flex align-items-center">
@@ -12,7 +12,7 @@ ViewBag.Title = "Публикация";
 
         @if (ViewBag.UserId == true)
         {
-            <button id="editBtn" class="btn btn-primary m-2" type="button">Редактировать</button>
+            <button id="editBtn" class="btn btn-primary m-2" type="button">@Localizer["BtnEditPublication"]</button>
         }
         
     </div>
@@ -30,22 +30,22 @@ ViewBag.Title = "Публикация";
             <button class="border-0 bg-transparent likeOrDislikeButton" type="submit" value="@Model.Id"><i class="bi bi-heartbreak-fill fs-4 text-danger likeOrDislikeIconId"></i></button>
             }
 
-        <p class="card-text">Oтметок "Нравится": <span class="likeCount">@Model.CountLike</span></p>
-        <p class="card-text">Коментарии: @Model.CountReview</p>
-        <p id="hideShowDescription" class="card-text">Описание: <span id="replaceText">@Model.Description</span></p>
+        <p class="card-text">@Localizer["LikePublication"]: <span class="likeCount">@Model.CountLike</span></p>
+        <p class="card-text">@Localizer["CommentPublication"]: @Model.CountReview</p>
+        <p id="hideShowDescription" class="card-text">@Localizer["DescriptionPublication"]: <span id="replaceText">@Model.Description</span></p>
 
         <div id="editDescription" style="display: none">
             <textarea id="changeDescription" rows="5" cols="100" required style="resize: none">@Model.Description</textarea>
             <button id="acceptChanges" class="btn btn-primary m-2" type="submit" value="@Model.Id">Ок</button>
         </div>
 
-        <p class="card-text"><small class="text-muted">Дата публикации: @Model.CreateDate</small></p>
+        <p class="card-text"><small class="text-muted">@Localizer["DatePublication"]: @Model.CreateDate</small></p>
         <hr />
         <form asp-action="ReviewPublication" asp-controller="Publications" method="post">
             <div class="input-group">
                 <input type="hidden" name="publicId" value="@Model.Id" />
-                <input required type="text" class="form-control" name="descriptionReview" placeholder="Введите сообщение" aria-describedby="btnGroupAddon">
-                <button class="input-group-text" id="btnGroupAddon" type="submit">Опубликовать</button>
+                <input required type="text" class="form-control" name="descriptionReview" placeholder="@Localizer["MassegPublication"]" aria-describedby="btnGroupAddon">
+                <button class="input-group-text" id="btnGroupAddon" type="submit">@Localizer["SendPublication"]</button>
             </div>
         </form>
     </div>

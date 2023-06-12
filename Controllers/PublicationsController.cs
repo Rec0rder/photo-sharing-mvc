@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 using System;
 using System.Linq;
 
@@ -15,12 +16,14 @@ namespace Instagram.Controllers
         private readonly InstagramContext _context;
         private readonly UserManager<User> _userManager;
         private readonly PublicationService _publicationService;
+        private readonly IStringLocalizer<PublicationsController> _localization;
 
-        public PublicationsController(InstagramContext context, UserManager<User> userManager, PublicationService publicationService)
+        public PublicationsController(InstagramContext context, UserManager<User> userManager, PublicationService publicationService, IStringLocalizer<PublicationsController> localization)
         {
             _context = context;
             _userManager = userManager;
             _publicationService = publicationService;
+            _localization = localization;
         }
 
         [HttpGet]        
@@ -32,9 +35,13 @@ namespace Instagram.Controllers
 
             if (subscriptionsUsers.Count == 0)
             {
-                ViewBag.NoSubscription = "У вас еще нет подписок";
+                ViewBag.NoSubscription = true;
             }
             List<Publication> publications = _publicationService.GetPublication(userIdCheck);
+
+            ViewData["HeaderIndex"] = _localization["HeaderIndex"];
+            ViewData["NoSubscriptionIndex"] = _localization["NoSubscriptionIndex"];
+            ViewData["TitleIndex"] = _localization["TitleIndex"];
 
             return View(publications);
         }
@@ -42,6 +49,8 @@ namespace Instagram.Controllers
         [HttpGet]
         public IActionResult Create()
         {
+            ViewData["HeaderCreate"] = _localization["HeaderCreate"];
+
             return View();
         }
 
@@ -93,6 +102,16 @@ namespace Instagram.Controllers
 
             List<Review> reviews = _context.Reviews.Include(u => u.User).Where(r => r.PublicationId == publicateId).OrderBy(s => s.Id).ToList();
             ViewBag.Rev = reviews;
+
+            ViewData["TitlePublication"] = _localization["TitlePublication"];
+            ViewData["BtnEditPublication"] = _localization["BtnEditPublication"];
+            ViewData["LikePublication"] = _localization["LikePublication"];
+            ViewData["CommentPublication"] = _localization["CommentPublication"];
+            ViewData["DescriptionPublication"] = _localization["DescriptionPublication"];
+            ViewData["DatePublication"] = _localization["DatePublication"];
+            ViewData["MassegPublication"] = _localization["MassegPublication"];
+            ViewData["SendPublication"] = _localization["SendPublication"];
+
             return View(publication);
         }
 

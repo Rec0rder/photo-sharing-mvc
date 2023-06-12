@@ -2,10 +2,12 @@ using Instagram.Models;
 using Instagram.Sevices;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.CodeAnalysis;
 using Microsoft.EntityFrameworkCore;
+using System.Globalization;
 
 namespace Instagram
 {
@@ -30,12 +32,14 @@ namespace Instagram
             {
                 options.LoginPath = new PathString("/Account/Login");
             });
+
+            builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
             builder.Services.AddResponseCompression(options => options.EnableForHttps = true);
             builder.Services.Configure<BrotliCompressionProviderOptions>(options => options.Level = System.IO.Compression.CompressionLevel.Optimal);
             builder.Services.Configure<GzipCompressionProviderOptions>(options => options.Level = System.IO.Compression.CompressionLevel.Optimal);
             builder.Services.AddTransient<PublicationService>();
             builder.Services.AddMemoryCache();
-            builder.Services.AddControllersWithViews();
+            builder.Services.AddControllersWithViews().AddViewLocalization();
 
             var app = builder.Build();
             var scopeFactory = app.Services.GetRequiredService<IServiceScopeFactory>();
@@ -54,6 +58,18 @@ namespace Instagram
                 app.UseHsts();
             }
 
+            var supportedCultures = new[]
+            {
+                new CultureInfo("en"),
+                new CultureInfo("ru"),
+                new CultureInfo("is"),
+            };
+            app.UseRequestLocalization(new RequestLocalizationOptions()
+            {
+                DefaultRequestCulture = new RequestCulture("ru"),
+                SupportedCultures = supportedCultures,
+                SupportedUICultures = supportedCultures
+            });
             app.UseHttpsRedirection();
             app.UseStaticFiles();
 

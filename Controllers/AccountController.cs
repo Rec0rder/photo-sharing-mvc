@@ -3,6 +3,7 @@ using Instagram.ViewModels;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 using static System.Net.Mime.MediaTypeNames;
 
 namespace Instagram.Controllers
@@ -12,17 +13,27 @@ namespace Instagram.Controllers
         private readonly UserManager<User> _userManager;
         private readonly SignInManager<User> _signInManager;
         private readonly RoleManager<IdentityRole<int>> _roleManager;
+        private readonly IStringLocalizer<PublicationsController> _localization;
 
-        public AccountController(UserManager<User> userManager, SignInManager<User> signInManager, RoleManager<IdentityRole<int>> roleManager)
+        public AccountController(UserManager<User> userManager, SignInManager<User> signInManager, RoleManager<IdentityRole<int>> roleManager, IStringLocalizer<PublicationsController> localization)
         {
             _userManager = userManager;
             _signInManager = signInManager;
             _roleManager = roleManager;
+            _localization = localization;
         }
 
         [HttpGet]
         public IActionResult Register()
         {
+            ViewData["TitleRegister"] = _localization["TitleRegister"];
+            ViewData["InfoRegister"] = _localization["InfoRegister"];
+            ViewData["BtnRegisterInRegister"] = _localization["BtnRegisterInRegister"];
+            ViewData["MaleRegister"] = _localization["MaleRegister"];
+            ViewData["FemaleRegister"] = _localization["FemaleRegister"];
+            ViewData["AverageRegister"] = _localization["AverageRegister"];
+            ViewData["AllRegister"] = _localization["AllRegister"];
+
             return View();
         }
 
@@ -66,6 +77,9 @@ namespace Instagram.Controllers
         [HttpGet]
         public IActionResult Login(string returnUrl = null)
         {
+            ViewData["EnterLogin"] = _localization["EnterLogin"];
+            ViewData["EntranceLogin"] = _localization["EntranceLogin"];
+
             return View(new LoginViewModel { ReturnUrl = returnUrl});
         }
 

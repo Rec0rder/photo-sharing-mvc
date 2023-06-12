@@ -24,13 +24,13 @@
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Publications" asp-action="Create">Создать публикацию</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Publications" asp-action="Create">@Localizer["CreatePublication"]</a>
                         </li>
                         <li class="nav-item mx-auto">
 
                             <form method="post" asp-action="Search" asp-controller="Users">
                                 <div class="input-group">
-                                    <input required type="text" class="form-control" name="searchText" placeholder="Поиск" aria-describedby="btnGroupAddon">
+                                    <input required type="text" class="form-control" name="searchText" placeholder="@Localizer["Search"]" aria-describedby="btnGroupAddon">
                                     <button class="input-group-text" id="btnGroupAddon" type="submit"><i class="bi bi-search fs-6 pe-2"></i></button>
                                 </div>
                             </form>
@@ -50,10 +50,10 @@
                         else
                         {
                             <li>
-                                <a class="btn btn-outline-primary me-3" asp-controller="Account" asp-action="Login">Вход</a>
+                                <a class="btn btn-outline-primary me-3" asp-controller="Account" asp-action="Login">@Localizer["Entrance"]</a>
                             </li>
                             <li>
-                                <a class="btn btn-outline-primary" asp-controller="Account" asp-action="Register">Регистрация</a>
+                                <a class="btn btn-outline-primary" asp-controller="Account" asp-action="Register">@Localizer["Register"]</a>
                             </li>
                         }
                     </ul>
@@ -66,35 +66,6 @@
             @RenderBody()
         </main>
     </div>
-
-    @*<div class="modal fade" id="Search" tabindex="-1" aria-labelledby="Search" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title fs-5 ">Поиск</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <p>Выберете тип поиска</p>
-                    <form method="post" asp-action="Search" asp-controller="Users">
-                        <label class="control-label">По логину</label>
-                        <input type="text" name="login" class="form-control" />
-
-                        <label class="control-label">По почте</label>
-                        <input type="email" name="email" class="form-control" />
-
-                        <label class="control-label">По имени</label>
-                        <input type="text" name="name" class="form-control" />
-
-                        <label class="control-label">По информации о пользователе</label>
-                        <input type="text" name="description" class="form-control" />
-
-                        <input type="submit" class="btn btn-primary text-uppercase border-0 button-style mt-3" value="Применить">
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>*@
 
     <footer class="border-top footer text-muted">
         <div class="container">

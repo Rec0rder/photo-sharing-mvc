@@ -1,9 +1,9 @@
 ﻿@model User
 @{
-    ViewData["Title"] = "Профиль пользователя";
+    ViewData["Title"] = @Localizer["TitlePersonalOffice"];
 }
 
-<h1>Профиль пользователя</h1>
+<h1>@Localizer["TitlePersonalOffice"]</h1>
 
 <div class="container d-flex align-items-center border border-0 color-card">
     <img src="@Model.Avatar" class="img-thumbnail rounded-circle me-5 color-card" alt="Avatar" style="width:150px; height:150px;" />
@@ -15,26 +15,26 @@
 
                     @if (ViewBag.CheckNumber == 1)
                     {
-                        <a class ="btn btn-primary m-2" href="#">Редактировать профиль</a>
+                        <a class="btn btn-primary m-2" href="#">@Localizer["EditPersonalOffice"]</a>
                     }
                     else if (ViewBag.CheckNumber == 0)
                     {
                         <div>
                             <input class="hiddenInp" type="hidden" value="true" />
-                            <button class="btn btn-primary m-2 subscribeOrUnsubscribeBtn" type="submit" value="@Model.Id">Подписаться</button>
+                            <button class="btn btn-primary m-2 subscribeOrUnsubscribeBtn" type="submit" value="@Model.Id">@Localizer["BtnSubscribePersonalOffice"]</button>
                         </div>
                     }
                     else
                     {
                         <div>
                             <input class="hiddenInp" type="hidden" value="false" />
-                            <button class="btn btn-primary m-2 subscribeOrUnsubscribeBtn" type="submit" value="@Model.Id">Отписаться</button>
+                            <button class="btn btn-primary m-2 subscribeOrUnsubscribeBtn" type="submit" value="@Model.Id">@Localizer["BtnUnsubscribePersonalOffice"]</button>
                         </div>
                     }
 
-                    <p class="card-text">Публикаций: @Model.CountPublication</p>
-                    <p class="card-text">Подписчиков: <span class="subscribeCount">@Model.CountSubscriber</span></p>
-                    <p class="card-text">Подписки: @Model.CountSubscription</p>
+                    <p class="card-text">@Localizer["CountPublicationPersonalOffice"]: @Model.CountPublication</p>
+                    <p class="card-text">@Localizer["CountSubscribersPersonalOffice"]: <span class="subscribeCount">@Model.CountSubscriber</span></p>
+                    <p class="card-text">@Localizer["CountSubscribPersonalOffice"]: @Model.CountSubscription</p>
                     <h6 class="card-title">@Model.Name</h6>
                     <p class="card-text">@Model.Description</p>
                 </div>
@@ -51,7 +51,7 @@
                 <a asp-action="OpenPublication" asp-controller="Publications" asp-route-publicateId="@item.Id"><img src="@item.Picture" class="card-img-top" alt="Pic"></a>
                 @if (ViewBag.CheckNumber == 1)
                 {
-                    <button type="submit" class="btn btn-outline-primary deletPublication" value="@item.Id">Удалить</button>
+                    <button type="submit" class="btn btn-outline-primary deletPublication" value="@item.Id">@Localizer["BtnDeletPersonalOffice"]</button>
                 }
             </div>
         </div>

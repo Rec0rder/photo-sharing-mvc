@@ -1,10 +1,10 @@
 ﻿@model Instagram.ViewModels.LoginViewModel
 
 @{
-    ViewBag.Title = "Вход";
+    ViewBag.Title = @Localizer["EntranceLogin"];
 }
 
-<h2>Вход в приложение</h2>
+<h2>@Localizer["EntranceLogin"]</h2>
 
 <form asp-action="Login" asp-controller="Account" asp-route-returnUrl="@Model.ReturnUrl" method="post">
     <div asp-validation-summary="ModelOnly" class="validation" />
@@ -20,7 +20,7 @@
             <span asp-validation-for="Password" />
         </div>
         <div>
-            <button class="btn btn-primary m-2" type="submit">Войти</button>
+            <button class="btn btn-primary m-2" type="submit">@Localizer["EnterLogin"]</button>
         </div>
     </div>
 </form>

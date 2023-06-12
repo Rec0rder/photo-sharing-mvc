@@ -25,13 +25,8 @@ namespace Instagram.Sevices
 
                 if (publication != null)
                 {
-                    Console.WriteLine("Из базыданных");
                     _memoryCache.Set(userIdCheck, publication, new MemoryCacheEntryOptions { AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(5)});
                 }
-            }
-            else
-            {
-                Console.WriteLine("Из кэша");
             }
             return publication;
         }

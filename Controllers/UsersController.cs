@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using Instagram.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.Extensions.Localization;
 
 namespace Instagram.Controllers
 {
@@ -16,11 +17,13 @@ namespace Instagram.Controllers
     {
         private readonly InstagramContext _context;
         private readonly UserManager<User> _userManager;
+        private readonly IStringLocalizer<PublicationsController> _localization;
 
-        public UsersController(InstagramContext context, UserManager<User> userManager)
+        public UsersController(InstagramContext context, UserManager<User> userManager, IStringLocalizer<PublicationsController> localization)
         {
             _context = context;
             _userManager = userManager;
+            _localization = localization;
         }
 
         [HttpPost]
@@ -33,10 +36,12 @@ namespace Instagram.Controllers
                 users.AddRange(_context.Users.Where(l => EF.Functions.Like(l.UserName.ToLower(), $"%{searchText.ToLower()}%")));
                 users.AddRange(_context.Users.Where(n => EF.Functions.Like(n.Name.ToLower(), $"%{searchText.ToLower()}%")));
                 users.AddRange(_context.Users.Where(n => EF.Functions.Like(n.Description.ToLower(), $"%{searchText.ToLower()}%")));
-                users.AddRange(_context.Users.Where(e => e.Email.ToLower() == searchText.ToLower()));
+                users.AddRange(_context.Users.Where(e => EF.Functions.Like(e.Email.ToLower(), $"%{searchText.ToLower()}%")));
             }
 
-                return View(users.Distinct());
+            ViewData["TitleSearch"] = _localization["TitleSearch"];
+            
+            return View(users.Distinct());
         }
 
         [HttpGet]
@@ -64,6 +69,14 @@ namespace Instagram.Controllers
 
             List<Publication> publications = _context.Publications.Where(z => z.UserId == user.Id).ToList();
             ViewBag.PublicationsAll = publications;
+            ViewData["TitlePersonalOffice"] = _localization["TitlePersonalOffice"]; 
+            ViewData["EditPersonalOffice"] = _localization["EditPersonalOffice"];
+            ViewData["BtnSubscribePersonalOffice"] = _localization["BtnSubscribePersonalOffice"];
+            ViewData["BtnUnsubscribePersonalOffice"] = _localization["BtnUnsubscribePersonalOffice"];
+            ViewData["CountPublicationPersonalOffice"] = _localization["CountPublicationPersonalOffice"];
+            ViewData["CountSubscribersPersonalOffice"] = _localization["CountSubscribersPersonalOffice"];
+            ViewData["CountSubscribPersonalOffice"] = _localization["CountSubscribPersonalOffice"];
+            ViewData["BtnDeletPersonalOffice"] = _localization["BtnDeletPersonalOffice"];
 
             return View(user);
         }

@@ -1,16 +1,16 @@
 ﻿@model Instagram.ViewModels.RegisterViewModel
 
 @{
-    ViewBag.Title = "Регистрация";
+    ViewBag.Title = @Localizer["TitleRegister"];
 }
 
-<h2>Регистрация</h2>
+<h2>@Localizer["TitleRegister"]</h2>
 
 <form asp-action="Register" asp-controller="Account" method="post" enctype="multipart/form-data">
     <div asp-validation-summary="ModelOnly" class="text-danger" />
     <div>
         <div>
-            <p>Поля отмеченные * обязательны к заполнению!</p>
+            <p class="text-danger">@Localizer["InfoRegister"]</p>
         </div>
         <div>
             <label asp-for="UserName"></label><br />
@@ -41,7 +41,7 @@
         </div>
         <div>
             <label asp-for="Gender"></label><br />
-            @Html.DropDownList("user", new SelectList(new string[] {"Муж", "Жен", "Средний"}), "Все")
+            @Html.DropDownList("user", new SelectList(new string[] {Localizer.GetString("MaleRegister"), Localizer.GetString("FemaleRegister"), Localizer.GetString("AverageRegister")}), Localizer.GetString("AllRegister"))
         </div>
         <div>
             <label asp-for="Password"></label><br />
@@ -54,7 +54,7 @@
             <span asp-validation-for="ConfirmPassword" />
         </div>
         <div>
-            <button class="btn btn-primary m-2" type="submit">Регистрация</button>
+            <button class="btn btn-primary m-2" type="submit">@Localizer["BtnRegisterInRegister"]</button>
         </div>
     </div>
 </form>
