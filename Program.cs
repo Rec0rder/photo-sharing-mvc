@@ -1,4 +1,5 @@
 using Instagram.Models;
+using Instagram.Services;
 using Instagram.Sevices;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
@@ -32,6 +33,8 @@ namespace Instagram
             {
                 options.LoginPath = new PathString("/Account/Login");
             });
+
+            builder.Services.AddTransient<EmailService>();
 
             builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
             builder.Services.AddResponseCompression(options => options.EnableForHttps = true);
