@@ -13,25 +13,6 @@
                 <div class="card-body">
                     <h4 class="card-title">@Model.UserName</h4>
 
-                    @if (ViewBag.CheckNumber == 1)
-                    {
-                        <a class="btn btn-primary m-2" href="#">@Localizer["EditPersonalOffice"]</a>
-                    }
-                    else if (ViewBag.CheckNumber == 0)
-                    {
-                        <div>
-                            <input class="hiddenInp" type="hidden" value="true" />
-                            <button class="btn btn-primary m-2 subscribeOrUnsubscribeBtn" type="submit" value="@Model.Id">@Localizer["BtnSubscribePersonalOffice"]</button>
-                        </div>
-                    }
-                    else
-                    {
-                        <div>
-                            <input class="hiddenInp" type="hidden" value="false" />
-                            <button class="btn btn-primary m-2 subscribeOrUnsubscribeBtn" type="submit" value="@Model.Id">@Localizer["BtnUnsubscribePersonalOffice"]</button>
-                        </div>
-                    }
-
                     <p class="card-text">@Localizer["CountPublicationPersonalOffice"]: @Model.CountPublication</p>
                     <p class="card-text">@Localizer["CountSubscribersPersonalOffice"]: <span class="subscribeCount">@Model.CountSubscriber</span></p>
                     <p class="card-text">@Localizer["CountSubscribPersonalOffice"]: @Model.CountSubscription</p>

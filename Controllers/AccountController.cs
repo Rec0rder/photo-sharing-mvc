@@ -118,6 +118,43 @@ namespace Instagram.Controllers
             return RedirectToAction("Index", "Publications");
         }
 
+        [HttpGet]
+        public IActionResult EditPassword()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> EditPassword(EditPasswordViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                User user = await _userManager.FindByIdAsync(_userManager.GetUserId(User));
+                if (user != null)
+                {
+                    IdentityResult result = await _userManager.ChangePasswordAsync(user, model.OldPassword, model.NewPassword);
+                    if (result.Succeeded)
+                    {
+                        string textMessage = $"Ваш пароль изменен. Новый пароль: {model.NewPassword}";
+                        await _emailService.SendEmail(user.Email, "Изменение пароля", textMessage);
+                        return RedirectToAction("PersonalOffice", "Users", new { area = "" });
+                    }
+                    else
+                    {
+                        foreach (var error in result.Errors)
+                        {
+                            ModelState.AddModelError(string.Empty, error.Description);
+                        }
+                    }
+                }
+                else
+                {
+                    ModelState.AddModelError(string.Empty, "Пользователь не найден");
+                }
+            }
+            return View(model);
+        }
+
         public string Upload(IFormFile file)
         {
             string nameFail = DateTime.Now.ToString("yyyy.MM.dd-HH-mm-ss") + file.FileName;
