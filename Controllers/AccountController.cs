@@ -1,4 +1,5 @@
 ﻿using Instagram.Models;
+using Instagram.Services;
 using Instagram.ViewModels;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -15,13 +16,15 @@ namespace Instagram.Controllers
         private readonly SignInManager<User> _signInManager;
         private readonly RoleManager<IdentityRole<int>> _roleManager;
         private readonly IStringLocalizer<PublicationsController> _localization;
+        private readonly EmailService _emailService;
 
-        public AccountController(UserManager<User> userManager, SignInManager<User> signInManager, RoleManager<IdentityRole<int>> roleManager, IStringLocalizer<PublicationsController> localization)
+        public AccountController(UserManager<User> userManager, SignInManager<User> signInManager, RoleManager<IdentityRole<int>> roleManager, IStringLocalizer<PublicationsController> localization, EmailService emailService)
         {
             _userManager = userManager;
             _signInManager = signInManager;
             _roleManager = roleManager;
             _localization = localization;
+            _emailService = emailService;
         }
 
         [HttpGet]
@@ -56,6 +59,8 @@ namespace Instagram.Controllers
                 {
                     await _userManager.AddToRoleAsync(newUser, "user");
                     await _signInManager.SignInAsync(newUser, false);
+                    string textMessage = $"Вы зарегистрировались в Instagram.\nВаш логин: {model.UserName}.\nВаш пароль: {model.Password}.\nСсылка на Ваш профиль: https://localhost:7196/Users/PersonalOffice";
+                    await _emailService.SendEmail(newUser.Email, "Регистрация в Instagram", textMessage);
                     return RedirectToAction("Index", "Publications");
                 }
 
