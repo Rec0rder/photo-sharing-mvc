@@ -9,6 +9,7 @@ using Instagram.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.Localization;
+using Instagram.Services;
 
 namespace Instagram.Controllers
 {
@@ -18,12 +19,14 @@ namespace Instagram.Controllers
         private readonly InstagramContext _context;
         private readonly UserManager<User> _userManager;
         private readonly IStringLocalizer<PublicationsController> _localization;
+        private readonly EmailService _emailService;
 
-        public UsersController(InstagramContext context, UserManager<User> userManager, IStringLocalizer<PublicationsController> localization)
+        public UsersController(InstagramContext context, UserManager<User> userManager, IStringLocalizer<PublicationsController> localization, EmailService emailService)
         {
             _context = context;
             _userManager = userManager;
             _localization = localization;
+            _emailService = emailService;
         }
 
         [HttpPost]
@@ -104,6 +107,20 @@ namespace Instagram.Controllers
             _context.SaveChanges();
 
             return RedirectToAction("PersonalOffice", new { userSearchId = subId });
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> SendDataUserEmail(int sendId)
+        {
+            User user = _context.Users.FirstOrDefault(u => u.Id == sendId);
+            int? summLike = _context.Publications.Where(p => p.UserId == sendId).Sum(p => p.CountLike);
+
+            string textMessage = $"Информация о Вашем профиле: " +
+                $"\nВаш логин: {user.Name}.\nВаша почта: {user.Email}.\nКолличество подписчиков: {user.CountSubscriber}.\nКолличество подписок: {user.CountSubscription}." +
+                $"\nКолличество публикаций: {user.CountPublication}.\nКолличество лайков: {summLike}";
+            await _emailService.SendEmail(user.Email, "Ваши данные с сайта Instagramm", textMessage);
+
+            return Json(true);
         }
 
         private bool UserExists(int id)

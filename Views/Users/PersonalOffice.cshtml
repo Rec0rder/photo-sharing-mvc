@@ -37,6 +37,10 @@
                     <p class="card-text">@Localizer["CountSubscribPersonalOffice"]: @Model.CountSubscription</p>
                     <h6 class="card-title">@Model.Name</h6>
                     <p class="card-text">@Model.Description</p>
+                    <p class="card-text">@Localizer["TextBtnSendDataUserEmail"]</p>
+                    <button class="btn btn-primary m-2" onclick="SendEmailBtn('@Model.Id')">@Localizer["BtnSendDataUserEmail"]</button>
+                    <p class="card-text">Изменить пароль</p>
+                    <a asp-action="EditPassword" asp-controller="Account">Изменить</a>
                 </div>
             </div>
         </div>
@@ -100,6 +104,18 @@
                 });
             });
         });
+
+        function SendEmailBtn(sendBtn) {
+            event.preventDefault();
+            $.ajax({
+                url: '@Url.Action("SendDataUserEmail", "Users")',
+                type: 'POST',
+                data: { 'sendId': sendBtn },
+                success: function () {
+                    alert("Данные отправлены на адрес: @Model.Email");
+                }
+            });
+        }
     </script>
 }
 
